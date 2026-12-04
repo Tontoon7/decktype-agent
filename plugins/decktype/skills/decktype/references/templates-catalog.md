@@ -32,7 +32,9 @@ number of available templates based on this document.
 `--slide <slide-id>` for an existing slide and its exact revision. Slot and list
 field budgets use an indicative corpus with the deck's resolved fonts; read
 fallback warnings and retain a margin. Figures below are historical guidelines
-with the default theme. No template clips or shrinks text. `deck lint --visual`
+with the default theme. Premium regeneration may reduce measured text sizes before
+human overrides; admissible nominal sizes remain exact. This fitting policy does
+not apply to `standard` or `a4`. `deck lint --visual`
 and `deck check` measure actual overflows; also inspect the PNG before delivery.
 
 ## Revisioned themes and provenance
@@ -74,12 +76,12 @@ Avoid using the same template twice consecutively when content allows variety.
 Every `standard` and `premium` template is landscape: on a deck created with
 `--format a4`, use `a4/one-pager` (section at the end of this file).
 
-The 25 shipped premium compositions are documented separately in
+The 26 shipped premium compositions are documented separately in
 [premium-templates.md](premium-templates.md), including which image to supply:
-a portrait or cut-out portrait for `title-image`, `method-image` and `cta-image`,
-a landscape photo for `image-full`:
+a portrait or cut-out portrait for `title-image`, `method-image`, `cta-image` and
+`checklist-image`, a landscape photo for `image-full`:
 
-`premium/title-image`, `premium/statement`, `premium/takeaway-list`, `premium/approach-arch`, `premium/three-pillars`, `premium/image-full`, `premium/loop`, `premium/statement-light`, `premium/method-image`, `premium/cta-image`, `premium/section-divider`, `premium/content-text`, `premium/content-two-cols`, `premium/card-grid`, `premium/comparison`, `premium/before-after`, `premium/big-number`, `premium/stats`, `premium/quote`, `premium/case-study`, `premium/timeline`, `premium/roadmap`, `premium/checklist`, `premium/matrix-2x2`, `premium/process`.
+`premium/title-image`, `premium/statement`, `premium/takeaway-list`, `premium/approach-arch`, `premium/three-pillars`, `premium/image-full`, `premium/loop`, `premium/statement-light`, `premium/method-image`, `premium/cta-image`, `premium/section-divider`, `premium/content-text`, `premium/content-two-cols`, `premium/card-grid`, `premium/comparison`, `premium/before-after`, `premium/big-number`, `premium/stats`, `premium/quote`, `premium/case-study`, `premium/timeline`, `premium/roadmap`, `premium/checklist`, `premium/checklist-image`, `premium/matrix-2x2`, `premium/process`.
 
 ## `standard/titre`: Title
 

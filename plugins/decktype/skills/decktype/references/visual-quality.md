@@ -6,11 +6,18 @@ measures ink from materialized text elements using renderer formatting.
 Text can fit its own box while extending beyond the slide.
 
 Editorial `small_text` is a warning for nonblank text when the minimum of the
-block size and effective run sizes is below `12 * page_scale` pt; equality
+block size and effective sizes of nonblank runs is below `12 * page_scale` pt; equality
 passes. `page_scale = max(slide.width, slide.height) / 1920`: 1 for 1920x1080
 and 1920x1440, about 0.4385 for A4 (minimum about 5.26 pt, so 4 fails and 9
 passes). Lint contrast keeps its 3:1/2:1 floors, switching at
 `24 * page_scale` pt. Breathing margins remain 3% of each axis.
+
+`deck lint` also reports an `editorial` family after the `form` one
+(`closing_courtesy`, `placeholder_left`, `emoji`, `repeated_template`); each
+JSON diagnostic carries its `rule` and `family`, and `--family form|editorial`
+keeps one family. Editorial findings are advisory: the user's explicit request
+wins, so a "Thank you" slide they asked for stays.
+
 A4 PDF pages are 595.28 x 841.89 pt; recognized A4 PowerPoint decks export
 at about 21.0 x 29.7 cm with unchanged source point sizes. Other PowerPoint
 formats keep the historical 12192000 EMU width.
@@ -86,6 +93,12 @@ Red borders and numbers mark flagged slides.
 
 - `kind: "deck_check"`, `schema_version: 1`, `source_revision` and `slides`
   identify the derived report. It copies no deck text.
+- `font_substitutions` lists `requested_family`, `selected_family` and the
+  `pointer` to each substituted text family, with stable element and slide IDs.
+  These are rendering information, not findings or uncertainties: they do not
+  affect `complete`, `flagged_slides` or `--strict`. The original name remains
+  in the deck. Built-in Carlito and Caladea replace missing Calibri and Cambria
+  offline on native and WASM; embed the original for its exact appearance.
 - `flagged_slides` is sorted with 1-based numbers. `pointer` and `other_pointer`
   are JSON paths with zero-based indices; `slide_id`, `element_id` and
   `template_key` locate the stable target.

@@ -164,6 +164,7 @@ an installed revision reuses its bytes; an edited draft requires a new
 
 ```text
 deck theme export client --revision <revision_id> --out client.decktheme --json
+deck theme remove client --json # only on request: every revision goes, decks keep their copy
 ```
 
 If the `brand_kits.unlimited` entitlement is present, offer private Cloud

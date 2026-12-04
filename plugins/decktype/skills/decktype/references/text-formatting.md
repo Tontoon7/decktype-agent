@@ -1,9 +1,11 @@
 # Underline, highlight, lists and paragraph spacing (format 0.34.0)
 
-These text fields are read, clamped and kept by every 0.34.0 reader, but
-rendering, PDF/PPTX export and the editor do not draw them yet: do not rely
-on their visual effect before the CLI announces it. Absent fields keep the
-exact previous rendering; never write them with their default value.
+These text fields are read, clamped and kept by every 0.34.0 reader.
+Rendering and PDF export draw them; PowerPoint export writes underline,
+highlight, paragraph line spacing and native bullet and numbered lists (the
+text itself gains no marker); PowerPoint import reads them back except lists,
+which come back as plain paragraphs. Absent fields keep the exact previous
+rendering; never write them with their default value.
 
 Block (`kind` of a `text` element):
 
@@ -31,8 +33,9 @@ Block (`kind` of a `text` element):
 - `line_spacing`: `{"points": n}` (absolute, 1..1584) or `{"proportion": n}`
   (multiple of the font's natural line height, 0.25..10). It wins over the
   block `line_height`, which stays a multiple of `font_size`.
-- Out-of-range values are clamped on read; an unknown `kind`, `scheme` or
-  spacing key is read as absent, never an error.
+- Out-of-range values are clamped on read; an unknown `kind` or spacing key
+  is read as absent, never an error. An unknown `scheme` string is kept and
+  written back as is, numbered like `arabic_period`.
 
 Runs (`runs[]`): `underline` true/false (absent = inherit the block);
 `highlight` has three states: absent inherits the block highlight, `null`

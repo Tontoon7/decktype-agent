@@ -30,7 +30,8 @@ write in the `.deck`, unchanged.
 
 - **Query in ENGLISH.** Tags come from the Lucide package and are English
   (`growth`, `money`, `time`, `warning`, `people`...). A French query returns
-  nothing: translate the intent first.
+  nothing here: translate the intent first, or search in French with
+  `deck elements list --kind icon --query <word>` ([elements.md](elements.md)).
 - `--query` filters both names AND tags; it is case-insensitive.
   `matched` gives the number of matching icons, `registry.count` the total in
   the registry, even when `--limit` truncates the output.

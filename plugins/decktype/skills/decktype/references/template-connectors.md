@@ -123,7 +123,9 @@ in the stroke color; the shaft is shortened so the tip lands on the point.
 - **Bound line**: one override per end, `null` removing the template head.
   `set_override` replaces the override with the same `key` and `prop` in place
   and appends otherwise: the other overrides stay untouched. Never
-  `set_overrides`, which replaces the whole list. Slide ULID from `deck.json`:
+  `set_overrides`, which replaces the whole list. Slide ULID (`slides[0].id`),
+  line `template_key` (`template.element_keys`) and existing overrides
+  (`template.override_entries`) from `deck inspect f.deck --slide N --json`:
 
 ```json
 {"version": 1, "commands": [

@@ -207,7 +207,9 @@ Save turns: every agent response costs a turn, and every image read consumes con
    `premium/takeaway-list`, approach `premium/approach-arch`, pillars
    `premium/three-pillars`, breathing space `premium/image-full`, loop
    `premium/loop`, conviction `premium/statement-light`, method
-   `premium/method-image`, conclusion `premium/cta-image`.
+   `premium/method-image` (2 to 4 steps, image on the left), illustrated
+   checklist `premium/checklist-image` (2 to 4 checkpoints, framed image),
+   conclusion `premium/cta-image`.
    After scaffolding (step 4), import required images with `deck image add`, then
    fill slots with the returned paths. For a supplied logo, import its asset
    too and populate `logo`. Without a logo, omit the `logo` slot: no deletion
@@ -238,7 +240,7 @@ Save turns: every agent response costs a turn, and every image read consumes con
    `--font-display`/`--font-body` separate them. An omitted role keeps its default:
    a “light background” without a color code keeps the default or uses `#FFFFFF`.
    The theme gets id `custom` (`--theme <id>` to name it). A font other than Inter,
-   Sora or JetBrains Mono must be embedded (see “Embedded fonts”). Apply an
+   Sora, JetBrains Mono, Carlito or Caladea must be embedded (see “Embedded fonts”). Apply an
    already installed complete theme after `deck new` with
    `deck theme activate <id> --revision <rev> --deck mon-deck.deck`.
    For an image background (`deck theme scaffold --background-image`, format
@@ -275,9 +277,11 @@ Save turns: every agent response costs a turn, and every image read consumes con
    there are 0 errors. The “materialized elements diverge” warning is normal at
    this stage: it signals the next step. Then `deck lint mon-deck.deck`
    (editorial advice, never blocking): it catches em/en dashes, off-canvas or
-   edge-adjacent elements, empty blocks, small text and low contrast. Page scale
+   edge-adjacent elements, empty blocks, small text and low contrast, then
+   advisory editorial findings
+   ([references/visual-quality.md](references/visual-quality.md)). Page scale
    is `max(width, height) / 1920` per slide (1 for 1920-wide landscape, about
-   0.4385 for A4). `small_text` flags nonblank text whose minimum block/run
+   0.4385 for A4). `small_text` flags nonblank text whose minimum block/nonblank-run
    size is strictly below `12 * page_scale` pt (about 5.26 pt in A4).
    The lint contrast boundary is `24 * page_scale` pt; breathing margins
    remain 3% of each axis. It assesses BOXES,
@@ -349,8 +353,47 @@ Save turns: every agent response costs a turn, and every image read consumes con
 
 ## Edit an existing deck
 
-First read the state ON THE BUNDLE: `deck inspect mon-deck.deck --json` (slides,
-bindings, slots, override counts), then extract `deck.json` for details.
+First read the state ON THE BUNDLE. To retouch one or a few slides, read
+`deck inspect mon-deck.deck --slide N --json` (numbered from 1 like `deck render`,
+`--slide 2,5` for several): one compact JSON line limited to those slides, their
+templates and assets, with `slide_count` for the deck size. Keep the full
+`deck inspect mon-deck.deck --json` (slides, bindings, slots, override counts) for
+an overall review or a reorder. If `deck inspect --help` lacks `--slide` (older
+CLI), use the full inspection.
+
+**Retouch a bound slide without `deck.json`.** For a slot value or an override
+of a bound slide, do not extract `deck.json` (most of it is the materialized
+cache). Its `template` in `deck inspect mon-deck.deck --slide N --json` gives
+the editable part: `slots` (current values), `override_entries` (existing
+overrides, in order), `element_keys` (`template_key`, `id`, `kind` of each
+template element) and `theme_id`/`theme_revision_id`; `slides[0].id` is the
+slide ULID. Write the edit with `deck patch`:
+
+```json
+{"version": 1, "commands": [
+  {"op": "set_slot_value", "slide": "<slides[0].id>", "key": "titre", "value": "45 minutes par devis"},
+  {"op": "set_override", "slide": "<slides[0].id>",
+   "retouch": {"key": "<template_key from element_keys>", "prop": "opacity", "value": 0.6}}
+]}
+```
+
+```bash
+deck patch mon-deck.deck retouch.json --dry-run --json   # every entry applies, file untouched
+deck patch mon-deck.deck retouch.json                    # applies and rematerializes the slide
+deck validate mon-deck.deck --json
+```
+
+No `zip` and no `deck regenerate` after `deck patch`. `set_slot_value`
+replaces the WHOLE value of the slot: a list slot is rewritten in full,
+unchanged items included (copy them from `template.slots`). `set_override`
+replaces the override with the same `key` and `prop` in place and appends
+otherwise; never `set_overrides`, which replaces the whole list. Never target
+the `key` and `prop` of an `override_entries` entry you did not create: the
+user's retouches stay as they are. Then the targeted check and render loop
+below.
+
+Extract `deck.json` only for a structural change: adding, removing or
+reordering slides, changing the template of a slide, free elements.
 Always re-extract: a working copy left by a previous pass is stale after the
 first `deck regenerate`; rereading or rezipping it creates a false round-trip
 bug (see the cheatsheet's zip manipulation section).
@@ -359,8 +402,8 @@ Where to write each edit:
 
 | Edit | Action |
 | --- | --- |
-| Text, icon name or image of a slot-fed element (`content`, `name`, `asset`) | The slot value in `template.slots`, or the list entry's field. NEVER the materialized field (render cache, overwritten), nor a `content`, `name` or `asset` override (it would mask the slot). |
-| Style, position, deletion of a bound element | An override in `template.overrides` (`{key, prop, value}` or `{key, deleted: true}`). Since format 0.25.0, manual image edits `fit`, `crop`, `corner_radius` and `mask` support overrides and survive regeneration. |
+| Text, icon name or image of a slot-fed element (`content`, `name`, `asset`) | `deck patch` `set_slot_value` (above), or the slot value in `template.slots`, or the list entry's field, when `deck.json` is open anyway. NEVER the materialized field (render cache, overwritten), nor a `content`, `name` or `asset` override (it would mask the slot). |
+| Style, position, deletion of a bound element | `deck patch` `set_override` on a `template_key` of `element_keys` (above), or an override in `template.overrides` when `deck.json` is open anyway (`{key, prop, value}` or `{key, deleted: true}`). Since format 0.25.0, manual image edits `fit`, `crop`, `corner_radius` and `mask` support overrides and survive regeneration. |
 | Add an image to the bundle | `deck image add`, then copy its returned `entry` into the target slot, item field or `asset` (see “Local images”). Never a manual `zip`. |
 | Remove an embedded template used by no slide | `deck templates remove f.deck <pack>/<id>` or `--unused` (all unused templates). Rejects a still-bound template (code 2, slides listed): unbind or rebind those slides first. Never a manual `zip -d`. |
 | Add, remove, reorder slides | The `slides` array (fresh ULID for every new slide). |
@@ -377,8 +420,9 @@ Absolute prohibitions:
   (the round-trip contract).
 - **Never change an existing `id`** (slide or element).
 
-After every `deck.json` patch: `zip`, `deck regenerate` (always, even for a
-one-line patch), then `deck validate`. If `diagnostics.check` exists,
+After every `deck.json` patch (not after `deck patch`, which rematerializes
+the slide): `zip`, `deck regenerate` (always, even for a one-line patch), then
+`deck validate`. If `diagnostics.check` exists,
 `deck check mon-deck.deck --no-sheet --json`, then render and inspect only
 affected slides with `deck render --slide`; otherwise use step 9's fallback.
 For initial verification and structural changes, follow step 8.
@@ -417,9 +461,15 @@ layout; no choice is preselected.
 
 ## Embedded fonts
 
-A deck using a nonstandard font must embed it; otherwise it silently falls back
-to a generic sans-serif on any machine missing the font (the web has no system
-fonts):
+A deck using a font outside Inter, Sora, JetBrains Mono, Carlito and Caladea
+should embed it for its exact appearance. When the original family is absent,
+measurement and rendering try ordered replacements before a generic family:
+Calibri uses Carlito, Cambria uses Caladea, and Aptos or Segoe UI uses Inter.
+The web has no system fonts; these five built-in families work offline.
+The original family name remains in the deck and PowerPoint export.
+`deck validate` warns about missing originals and names the effective replacement;
+`deck check` lists these choices in `font_substitutions` without treating them
+as composition defects. Embed the original when exact glyph appearance matters:
 
 ```bash
 deck fonts add mon-deck.deck chemin/vers/police.ttf   # copies under assets/fonts/
@@ -460,6 +510,33 @@ deck image list mon-deck.deck --json          # entries, dimensions, slides, mis
   instead of converting an SVG.
 - Rights: embedding an image redistributes it with the deck, like a font.
   Only do so for images the user has rights to; when in doubt, ask.
+
+## Insert an MP4 video
+
+Check `element.video` and `media.add` in the capabilities. Supply an explicit
+PNG/JPEG poster (1 to 4096 pixels per side); the CLI neither decodes nor
+transcodes the video:
+
+```sh
+deck media add mon-deck.deck clip.mp4 --slide 2 --poster poster.png --json
+deck media add mon-deck.deck clip.mp4 --slide 2 --poster poster.png --autoplay --loop --muted --json
+```
+
+MP4 only, with a video track; H.264/AAC is the combination being qualified.
+Up to 50,000,000 bytes inclusive, the video is embedded. Beyond that, it stays
+linked through an absolute local URI: deliver the file too and check that it is
+available on the presenting machine. The bundle's total limits still apply.
+A video inserted on a bound slide stays free and survives `regenerate`.
+Capturing that slide as a template is refused; portable trames and Blueprints
+accept only embedded videos with their posters.
+
+The app plays videos while presenting. The editor, PNGs, the PDF and the
+historical `deck video` command show only the poster. PPTX export embeds the
+available local sources within its budgets; an unresolved link keeps a reported
+external dependency. Do not announce PowerPoint for Mac or Keynote playback as
+qualified before the real device check. A native import of a large MP4 creates
+a `.media` companion folder; the browser import refuses it explicitly. No
+static render or open ever downloads a linked source.
 
 ## Charts
 
@@ -545,6 +622,24 @@ renders a dotted box; `deck validate` reports it and suggests closest names.
 Never delete an existing icon because it supposedly lacks an equivalent:
 search for one, or tell the user.
 
+## Shapes, lines, decors, stickers and illustrations
+
+The Elements bank is what the app inserts from its Elements panel: preset
+shapes (arrows, stars, flowchart symbols, speech bubbles...), lines and
+connectors, icons, decor motifs, color stickers, illustrations, chart and
+table presets. With the `elements.bank` feature, never compose such an outline
+by hand:
+`deck elements list --query <word> --json` finds a reference from an intention,
+in French or English, and `deck elements show <kind>/<name> --deck mon-deck.deck --json`
+answers the complete free element (fresh `id`, centered `transform`, `kind`
+in the deck's theme colors) to append to a slide. Then move and resize its
+`transform`. With the `elements.add` feature,
+`deck elements add mon-deck.deck <kind>/<name> --slide N --json` inserts it on
+the slide in one step, and is the only way to place a sticker or an
+illustration: it stores their PNG in the bundle, which a patch cannot carry.
+Kinds, placement options, `add` versus `show`, what to keep when recoloring:
+[references/elements.md](references/elements.md).
+
 ## Tables
 
 A `table` element (format 0.14.0) places a grid of TEXT cells: budget, schedule,
@@ -579,13 +674,13 @@ Chart editorial rules:
 
 ## Known pitfalls
 
-- **No template crops or shrinks text**: an overlong slot silently overflows its
-  box, runs under the next element and makes it unreadable. Neither
-  `deck validate` nor historical lint measures this overflow. `deck check` adds
-  this measurement if the CLI advertises `diagnostics.check`, but does not
-  certify aesthetics: inspecting the sheet and only flagged or doubtful slides
-  at full size remains mandatory for ALL packs, not only `standard`: a user
-  theme's template overflows in exactly the same way. On overflow, propose a
+- **Premium regeneration measures text**: it may reduce font sizes before
+  human overrides; admissible nominal sizes remain exact. This policy does
+  not apply to `standard` or `a4`. Overlong slots and manual overrides can still
+  overflow. `deck lint --visual` and `deck check` measure glyphs when supported;
+  `deck validate` does not certify visual fit or aesthetics. Inspecting the
+  sheet and flagged or doubtful slides at full size remains mandatory for ALL
+  packs, including user themes. On overflow, propose a
   correction and inspect its rendering before acceptance; a rewrite requires
   comparison with the original text.
 - **Character budgets depend on the theme**: the same sentence occupies two lines
@@ -645,7 +740,12 @@ Chart editorial rules:
 Bring in an existing deck: `deck import expose.pptx` creates `expose.deck` beside
 the source (free slides, no templates; refuses to overwrite an existing file,
 `--out` selects the target, `--json` gives the detailed report). Read every
-warning (unsupported elements, flattened styles), then follow the usual loop:
+warning (unsupported elements, flattened styles). A warning coded
+`line_spacing_ignored` (`code` field in `--json`, `[line_spacing_ignored]` in
+text) names a table whose PowerPoint line spacing was dropped, or a text whose
+line spacing value is unreadable: check its line breaks and height in
+`deck check`. Readable text line spacing is imported into
+`paragraphs[].line_spacing`. Then follow the usual loop:
 `deck inspect`, edits (imported slides are free, so editing `elements` directly
 is legitimate here; rebuild key slides through standard templates to restore
 the slots/regenerate round-trip), `validate`, then sheet and report with
@@ -719,6 +819,13 @@ the bundle is unreadable, a slide exceeds 14400 pt per side (PDF limit), or the
 target is not writable; nothing is written in that case. No need to render
 PNGs and assemble them.
 
+Without a Pro or Autonomous plan (no account, free plan, or an expired
+entitlement), `deck pdf` and `deck render` still export, but every PDF page
+and PNG carries a small "Made with Decktype" signature at the bottom center,
+linked in the PDF. A paid plan or active trial (`deck cloud login`) removes it,
+decided offline. Never hide, crop or cover it: tell the user a paid plan
+removes it.
+
 Keynote route: Decktype does not read .key format. Export to .pptx from Keynote
 first (File > Export To > PowerPoint), then `deck import`.
 
@@ -766,6 +873,10 @@ the active theme does not modify any existing slide.
 - [references/icons.md](references/icons.md): find an icon name through
   `deck icons list`, size/stroke/color conventions, template slot versus free
   element, the three overrides.
+- [references/elements.md](references/elements.md): find a preset shape, a
+  line, an icon, a decor, a sticker, an illustration, a chart or a table
+  through `deck elements list`, in French or English, insert it with
+  `deck elements add` or write it from `deck elements show`.
 - [references/cloud-image-generation.md](references/cloud-image-generation.md):
   Cloud image commands, quotas, privacy, acceptance and error recovery.
 - [references/cloud-decks.md](references/cloud-decks.md): publish, update, retrieve,

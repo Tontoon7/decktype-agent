@@ -26,9 +26,11 @@ deck theme validate nuit.json --json
 deck theme install nuit.json --json
 deck theme list --json
 deck theme show nuit --json
+deck theme remove nuit --json
 ```
 
-The ID is a lowercase ASCII slug. Installation stores the style in
+`deck theme remove` deletes the installed style from the user library, only
+when the user asks; decks keep their copy. The ID is a lowercase ASCII slug. Installation stores the style in
 the user library. It does not apply it to a deck or share anything.
 `--font` sets both display and body fonts; `--font-display` and
 `--font-body` take precedence over it.
@@ -177,3 +179,11 @@ Mandatory loop after authoring:
 3. Create a test deck with a binding carrying both theme IDs.
 4. Run `deck validate`, then `deck regenerate` and `deck render`.
 5. Inspect every PNG and correct the template, never the materialized cache.
+
+### Videos and capture (0.36.0)
+
+The template schema adds no video kind. Use `deck media add` to add a free
+video after a slide is generated; `regenerate` keeps it. Capturing a slide
+that contains a video must be refused before any mutation, because converting
+it into a template would lose the media. Portable trames and Blueprints carry
+only embedded videos and their posters, never a linked source.

@@ -1,4 +1,4 @@
-# `.deck` format cheatsheet (0.35.0)
+# `.deck` format cheatsheet (0.36.0)
 
 Minimal copyable schemas. The title version is the mandatory reference for the entire skill: `capabilities.format_version` must be at least this version before using these recipes. The minimal `deck.json` example carries this version; other document examples do not exceed it. Template file versions are separate, and feature introduction versions remain historical.
 
@@ -12,7 +12,7 @@ mon-deck.deck (zip)
 ├── meta.json      # informational only, never required
 ├── templates/     # every embedded template, bound or unused (`deck templates remove`)
 │   └── standard/cartes.json
-└── assets/        # binaries (PNG, JPEG) referenced by image elements
+└── assets/        # binaries (PNG, JPEG, MP4) referenced by image/video elements
     ├── logo.png
     └── fonts/     # embedded fonts (.ttf/.otf), auto-registered on open
         └── inter.ttf
@@ -24,10 +24,8 @@ Rendering reads only `slides[].elements`; `deck regenerate` explicitly materiali
 ## Manipulate the zip
 
 The working `deck.json` copy extracted beside the bundle is SINGLE-USE.
-`deck regenerate` rewrites the bundle: the local copy immediately becomes
-stale. Reading it again makes it seem that `regenerate` did nothing; zipping it
-again injects the old `elements` over the bundle and recreates the divergence on
-every iteration. Deleting it immediately after `zip` prevents this trap:
+`deck regenerate` rewrites the bundle and makes this copy stale: zipping it again reinjects the old `elements` and recreates the divergence.
+Deleting it immediately after `zip` makes the trap impossible:
 
 ```bash
 deck new mon-deck.deck --title "Titre du deck"   # 1 empty slide, brand: --background --text --accent --font
@@ -41,17 +39,14 @@ deck validate mon-deck.deck --json
 deck render mon-deck.deck --out slides-png
 ```
 
-Read all state from the bundle (`deck inspect mon-deck.deck --json`, then
-`unzip -p mon-deck.deck deck.json`), never from a local copy: extract again for every edit.
+Read state from the bundle (`deck inspect mon-deck.deck --slide N --json` for a retouch, without `--slide` for an overview), never from a local copy: re-extract.
+Slots and overrides of a bound slide go through `deck patch` (SKILL, “Edit an existing deck”); extract `deck.json` only for structure.
 
 Work in the bundle's directory: `zip` puts the `deck.json` entry at the zip
 root only when the relative path is the bare filename.
 
-**Recognize this symptom.** `deck validate` repeatedly reports “materialized elements diverge”
-although `deck regenerate` just announced `slide N: regenerated`, or a materialized
-element retains old text after a slot patch: this is a stale working copy zipped
-over the bundle, not the CLI. Extract again from the bundle
-and start there; never conclude that `regenerate` is broken without rereading the bundle.
+**Recognize this symptom.** `deck validate` repeatedly reports “materialized elements diverge” after `slide N: regenerated`, or a materialized element retains old text after a slot patch: a stale copy was zipped again.
+Extract again from the bundle; never conclude that `regenerate` is broken without rereading the bundle.
 
 Add a local image (preferred to zip manipulation: its type is read from the
 bytes, content is deduplicated, and the entry to copy into `asset` is displayed):
@@ -89,7 +84,7 @@ Element `id` values on a bound slide are set by `deck regenerate`: do not write 
 
 ```json
 {
-  "format_version": "0.35.0",
+  "format_version": "0.36.0",
   "id": "01KWJ0HRS9B4PS1PD2R50G3PG3",
   "title": "Essai",
   "language": "fr",
@@ -277,8 +272,8 @@ is also free: regeneration never touches it.
 }
 ```
 
-The seven `kind` values: `text` (above; underline, highlight, lists, paragraph spacing: [text formatting](text-formatting.md), 0.34.0), `shape`, `image` and `icon` (below; names
-and placement rules in `icons.md`), `chart` and `table` (next sections), `decor` (contract 4.5):
+The eight `kind` values: `text` (above; underline, highlight, lists, paragraph spacing: [text formatting](text-formatting.md), 0.34.0), `shape`, `image` and `icon` (below; names
+and placement rules in `icons.md`), `chart` and `table` (next sections), `decor` (contract 4.5) and `video` (final section):
 
 ```json
 {"type": "shape", "shape": "rectangle",
@@ -329,12 +324,9 @@ Clickable in presentation without advancing, PDF annotation, PPTX link. Bound el
 
 ### Groups and clipping (format 0.15.0; `group` on a bound element in 0.18.0)
 
-Two optional envelope fields the agent MAY write on a FREE
-element. On an element with `template_key`, NEVER write them in `elements` (regeneration
-would lose them; `deck validate` reports this for `group`): since 0.18.0,
-a bound element is grouped through one `{"key": "<template_key>", "prop": "group",
-"value": "<ULID>"}` override per member, reapplied on every regeneration; `clip` remains
-reserved for free elements. Z-contiguity is guaranteed only for an entirely free group.
+Two optional envelope fields the agent MAY write on a FREE element. On an element with `template_key`, NEVER write them in `elements`: regeneration would lose them (`deck validate` reports this for `group`).
+Since 0.18.0, a bound element is grouped through one `{"key":"<template_key>","prop":"group","value":"<ULID>"}` override per member, reapplied on every regeneration.
+`clip` remains reserved for free elements. Z-contiguity is guaranteed only for an entirely free group.
 
 - `"group": "<ULID>"`: slide elements sharing this ULID form
   a group (the app selects, moves and scales them together). The
@@ -397,9 +389,8 @@ template chart field is overridden by prop (5.3; COMPLETE `series` and objects).
 
 ## Table element (format 0.14.0)
 `standard/tableau`: required `titre`, body `lignes` (2 to 10 poste/valeur/detail objects), optional `"entetes": ["Levier","Impact","Délai"]`, exactly three strings (`text_list`). Without this slot: “Poste / Valeur / Détail”. Editing `lignes` then regenerating preserves the header without a `rows` override. Template 0.15.0: `labels: "$slots.entetes"`, `labels_default` for fallback; materialized cells stay in `rows`. A present invalid value does not use the fallback.
-A minimal table takes three lines of `kind`: columns (optional,
-derived from rows when absent) and rows of text cells. All styling has
-defaults; the first row is the header (`header_rows` defaults to 1):
+A minimal table takes columns (optional, derived from rows when absent) and rows of text cells.
+All styling has defaults; the first row is the header (`header_rows` defaults to 1):
 
 ```json
 {"type": "table",
@@ -432,17 +423,12 @@ Guidelines:
 
 ## Custom theme
 
-The active theme is the root `theme` mirror, identified by `active_theme_id` and
-`active_theme_revision_id`. The `theme_revisions` registry contains
-`{theme_id, revision_id, style}` snapshots. Multiple themes and multiple revisions of
-the same theme can coexist in one deck.
+The root `theme` mirror carries the active theme, identified by `active_theme_id` and `active_theme_revision_id`.
+`theme_revisions` contains `{theme_id, revision_id, style}` snapshots; multiple themes and revisions of the same theme can coexist.
 
-A new bound slide must always copy both active IDs into
-`template.theme_id` and `template.theme_revision_id`. An existing slide keeps its
-exact pair. Changing the active theme never recolors or regenerates any slide.
-`deck regenerate` resolves each binding's exact pair; an unknown pair
-is an error, never a fallback to the active theme. Old bindings
-without both fields use the root mirror for compatibility.
+A new bound slide copies both active IDs into `template.theme_id` and `template.theme_revision_id`; an existing slide keeps its exact pair.
+Changing the active theme never recolors or regenerates any slide. `deck regenerate` resolves each exact pair; an unknown pair is an error, never a fallback.
+Old bindings without both fields use the root mirror for compatibility.
 
 Each `style` has 4 color roles (`background`, `surface`, `text`, `accent`), 3 font roles
 (`display`, `body`, `mono`) and, in 0.30.0, `colors.extra`: at most 8 `{"name", "color"}` entries, read with `$colors.extra.<name>`
@@ -473,10 +459,8 @@ or “unknown field” (lost on rewrite): data with no effect; check for a typo.
 
 ## Custom template packs
 
-A user pack lives in `~/Library/Application Support/Decktype/templates/<pack>/`,
-one JSON file per template (`<id>.json`, file `id` equal to the name). The grammar
-is in spec section 6: typed slots, parameterized elements with
-`$colors.*` (including `$colors.extra.<name>`), `$fonts.*`, `$slots.*`, `$item.*` references, equally distributed repeated zones.
+A user pack lives in `~/Library/Application Support/Decktype/templates/<pack>/`, one JSON file per template (`<id>.json`, file `id` equal to the name).
+The grammar (spec section 6) covers typed slots, parameterized elements with `$colors.*` (including `$colors.extra.<name>`), `$fonts.*`, `$slots.*`, `$item.*` references, equally distributed repeated zones.
 Start from a standard template: `deck templates show standard/cartes --json`
 returns its slots, and `deck templates list` lists the installed catalogue.
 
@@ -498,3 +482,19 @@ bundle embeds a template copy: the deck remains portable even if the pack is not
   contract: the app writes overrides, the skill writes slots, neither
   overwrites the other.
 - **A deleted element** (`deleted: true`) stays deleted while its override exists.
+
+## Free video (0.36.0)
+
+Insert with `deck media add demo.deck clip.mp4 --slide 2 --poster poster.png --json`; the supplied poster is required.
+`deck video` remains the slideshow MP4 export with static posters. Never write the materialized elements of a template binding.
+A video on a bound slide stays free and survives `regenerate`.
+
+```json
+{"type":"video","source":{"type":"embedded","asset":"assets/clip.mp4"},"poster":"assets/poster.png","autoplay":false,"loop":false,"muted":false}
+```
+
+At most 50 000 000 MP4 bytes are embedded per video; beyond that: `{"type":"linked","uri":"file:///absolute/path/clip.mp4"}`.
+An absolute HTTPS URI without credentials or fragment is accepted. The poster stays embedded; global ZIP limits still apply.
+The `autoplay`, `loop`, `muted` options default to `false`. PNG/PDF rendering never resolves the link.
+An MP4 must contain a video track; H.264/AAC is the qualification target.
+The media's presence in the PPTX is not proof of Office/Keynote playback.
