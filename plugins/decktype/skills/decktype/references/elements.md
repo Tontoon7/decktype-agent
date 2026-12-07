@@ -1,4 +1,4 @@
-# Elements: shapes, lines, icons, decors, stickers, illustrations, charts and tables
+# Elements: shapes, lines, icons, decors, stickers, illustrations, charts, tables and photos
 
 The Elements bank is what the app inserts from its Elements panel, in eight
 kinds: preset shapes (basic shapes, arrows, stars and banners, flowchart,
@@ -24,6 +24,10 @@ Read `deck capabilities --json` first:
 - `elements.add`: the four other kinds (`sticker`, `illustration`, `chart`,
   `table`) and `deck elements add`. Without it, the bank has four kinds and an
   element is written from `show` only.
+- `elements.photos`: stock photos, a ninth kind (`photo`) that is not in the
+  bank: they are searched and downloaded through Decktype Cloud. See
+  [Stock photos](#stock-photos). Without it, use an image the user provides
+  (`deck image add`).
 
 ## Find a reference
 
@@ -101,6 +105,76 @@ element stays free and survives regeneration.
 
 Then validate and review as usual (`deck validate`, `deck check`).
 
+## Stock photos
+
+With the `elements.photos` feature, `deck elements` also searches free stock
+photos and embeds one in a deck. Unlike the eight kinds of the bank, photos
+come from the network, through Decktype Cloud, and only when `--kind photo`
+or a `photo/...` reference asks for them: every other `deck elements` command
+stays offline.
+
+```sh
+deck elements list --kind photo --query "team meeting" --json
+deck elements list --kind photo --query "réunion d'équipe" --lang fr --json
+deck elements list --kind photo --query "mountain sunrise" --page 2 --limit 10 --json
+deck elements add mon-deck.deck photo/pixabay:195893 --slide 2 --json
+deck elements add mon-deck.deck photo/pixabay:195893 --slide 2 --x 960 --y 0 --height 1080 --json
+```
+
+- **Sign in first**: both commands use the session of `deck cloud login`. Any
+  plan works, the free one included. Without a session the command exits with
+  code 2 and says to run `deck cloud login`: ask the user to do it, never
+  work around it.
+- **Search**: `--query` is required, 1 to 100 characters, a few concrete
+  words (`office window`, `handshake`). Pass the language of the query with
+  `--lang fr` or `--lang en` (the default): the search is not the bank's,
+  and words read in the wrong language find little. `--limit` is 1 to 50
+  photos per page (20 by default) and `--page` the page to read, from 1.
+- The answer has `attribution` (`text` and `url`), `page`, `total_pages`,
+  `total` and `elements`: one row per photo with `id` (`photo/<name>`, the
+  reference `add` takes), `width` and `height` of the original in pixels,
+  `author`, `keywords` (the English tags of the provider), `source_url` and
+  `preview_url`.
+- **Credit**: when you show the user photos to choose from, show the
+  `attribution` text and its link with them.
+- `preview_url` is a 640 px preview to look at before choosing. It expires
+  within a day. **Never write a preview URL, or any URL, in a deck**: an
+  `image` element references a file of the bundle, and only `add` puts a
+  photo there.
+- **Insert**: `add` downloads the photo, stores the copy in the bundle as
+  `assets/<provider>-<number>-<digest>.jpg` (or `.png`; read the exact name
+  in `asset.entry`) and inserts one `image`
+  element that references it with `fit: contain`, centered and fitted within
+  half of each side of the slide, its proportion kept. `--x`, `--y`, `--width`
+  and `--height` place and size it like any other element. `asset` reports
+  `entry`, `width`, `height`, `bytes` and `reused`; keep `element.id` to
+  retouch it with `deck patch`.
+- The embedded copy may be smaller than the `width` and `height` of the
+  search (up to 1280 px on the longer side unless the service has the
+  original): size the element from `asset`, not from the listing.
+- **A photo already in the bundle is reused**: adding the same reference again
+  inserts another element over the stored file, with no download and no
+  session. To use one photo on several slides, `add` it on each. Only the
+  file `add` stored counts: an image you named after a photo is not reused,
+  and `photo/<name>` never inserts another asset of the bundle.
+- **Daily allowance**: an account has a number of searches and of downloads
+  per 24 hours (200 and 100 unless the service says otherwise). Search with
+  intent, read one page before asking for the next, and download only the
+  photo you will keep. When the allowance is used up the command exits with
+  code 2 and says so: tell the user, use an image they provide, or continue
+  without the photo.
+- Other refusals are explicit too, all with code 2 and an untouched bundle:
+  the session expired (`deck cloud login` again), the photo service is busy or
+  not responding (retry later), photos are not available on this Decktype
+  Cloud yet, the reference names no photo, the slide does not exist.
+- `deck elements show photo/...` answers nothing: a photo has no element
+  before it is downloaded.
+
+To fill a template `image` slot with a stock photo, `add` it on the slide to
+get its `asset.entry`, write that entry in the slot, then remove the free
+element `add` created (`delete_element` with `element.id` in a patch) if you
+do not want both.
+
 ## Write the element yourself
 
 ```sh
@@ -138,6 +212,7 @@ command that stores the image. A patch cannot carry an asset.
 | Need | Use |
 | --- | --- |
 | A sticker or an illustration | `add`, always: it writes the PNG and the element together. |
+| A stock photo | `add`, always: it downloads the file and embeds it. |
 | One element as the app inserts it, placed and sized by options | `add`. |
 | A chart or a table with your own data, a recolored shape | `show`, edit `element`, write it once. Or `add`, then `set_element_kind`. |
 | An element under the others (a decor behind the content) | `show` and write it first in `elements`, or `add` then `set_z_index` to 0. |
@@ -166,6 +241,9 @@ command that stores the image. A patch cannot carry an asset.
   its own colors: it does not follow the theme.
 - **Illustration**: an `image` 30 % of the slide height, a character drawn in
   black lines, which a dark background hides.
+- **Photo**: an `image` over a JPEG or PNG of the bundle, within half of each
+  side of the slide. Enlarge it, crop it or send it behind the content like
+  any image.
 - **Chart** (`bars`, `stacked-bars`, `lines`, `area`, `pie`, `donut`,
   `scatter`): a 960 x 540 `chart` with two demo series in the theme palette.
   Fields in the format cheatsheet.

@@ -637,6 +637,12 @@ in the deck's theme colors) to append to a slide. Then move and resize its
 `deck elements add mon-deck.deck <kind>/<name> --slide N --json` inserts it on
 the slide in one step, and is the only way to place a sticker or an
 illustration: it stores their PNG in the bundle, which a patch cannot carry.
+With the `elements.photos` feature, the same commands search free stock
+photos and embed one: `deck elements list --kind photo --query <words> --lang fr|en --json`,
+then `deck elements add mon-deck.deck photo/<id> --slide N --json`. They need
+`deck cloud login` (any plan) and count against a daily allowance; show the
+`attribution` with the photos you propose, and never write a `preview_url` in
+a deck: only `add` puts a photo there.
 Kinds, placement options, `add` versus `show`, what to keep when recoloring:
 [references/elements.md](references/elements.md).
 
@@ -876,7 +882,8 @@ the active theme does not modify any existing slide.
 - [references/elements.md](references/elements.md): find a preset shape, a
   line, an icon, a decor, a sticker, an illustration, a chart or a table
   through `deck elements list`, in French or English, insert it with
-  `deck elements add` or write it from `deck elements show`.
+  `deck elements add` or write it from `deck elements show`; search and
+  embed a stock photo (sign-in, daily allowance, credit).
 - [references/cloud-image-generation.md](references/cloud-image-generation.md):
   Cloud image commands, quotas, privacy, acceptance and error recovery.
 - [references/cloud-decks.md](references/cloud-decks.md): publish, update, retrieve,
