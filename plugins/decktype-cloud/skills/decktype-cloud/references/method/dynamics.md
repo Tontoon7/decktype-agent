@@ -92,7 +92,10 @@ more than four steps (the room loses the whole).
    revealed. On a bound slide, never change the list length (the template
    reflows and positions jump): hide the elements not yet revealed with an
    `opacity` override at 0 on their `template_key`, so every position stays
-   identical.
+   identical. Through the cloud connector, overrides are not available: a
+   reveal is then only consecutive slides of the same template with the
+   list slots progressively filled, and positions may shift as the list
+   grows. In that channel, prefer no reveal when the render shows a jump.
 4. Grey the elements already discussed (`muted` color) while the new one
    carries the accent: the eye goes to what is new.
 5. Render the sequence and compare the copies: nothing may move by a single
@@ -219,5 +222,33 @@ watch. Plan interactions in the outline, not on the day.
   look for; answer them at the end.
 - A poll result is a `chart` with the answer that matters highlighted, built
   live or added after the session.
-- In training, prefer active recall at the end (the audience writes the three
-  takeaways, then compares with the slide) to a projected recap.
+- In training, prefer active recall before the closing (the audience writes
+  the three takeaways, then compares with the synthesis slide) to a projected
+  recap; the closing slide itself carries the first application (see
+  [training.md](playbooks/training.md)).
+
+## 7. Final rehearsal
+
+Run it once the deck is final, not on a draft: rehearsal is where timing,
+reveals and the demo fail, and where the titles prove they carry the story.
+
+1. **Timed run-through with the notes.** Present aloud from the speaker
+   notes, stopwatch running, and write the real time of each section next to
+   its budget (the section's `estimated_seconds` sum, or its share of the
+   slot). A section more than 20 % over is cut on the slides, not by talking
+   faster.
+2. **Reveals and demo.** Step through every reveal sequence in presenting
+   mode: nothing may jump between steps. Run the demo on the presenting
+   machine and network, as they will be on the day.
+3. **Demo fallback.** Prepare one slide per key demo step with a cropped
+   screenshot (recipe D in [design.md](design.md)), placed right after the
+   live demo slide and named in its notes ("Si la démo échoue : slide 9").
+   A frozen demo then costs ten seconds, not the meeting.
+4. **Shortened path.** Decide which slides to skip if the slot is cut by a
+   third, and mark them in the notes of the slide before ("Si 20 min :
+   passer de 7 à 11"). Never skip the summary, the ask or the closing.
+5. **Cold read.** Give someone who did not prepare the deck only the titles
+   in order and the closing slide. Ask what they retain and what they would
+   decide. If the answer differs from the thesis, fix the titles (see the
+   title-reading test in [writing.md](writing.md)), then repeat: the room
+   will remember even less than this reader.

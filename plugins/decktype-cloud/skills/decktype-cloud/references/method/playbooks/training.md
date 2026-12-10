@@ -88,7 +88,7 @@ close.
 | `exercise` (spaced recall, from module 2) | 1 to 3 questions on an earlier module, not always the previous one; the answer on the next slide | `statement` (the question), then `takeaway-list` (the answer) |
 | `insight` / `chart` / `demo` (concept, 1 to 4 slides) | Assertion title of two lines max, one visual proof (diagram, annotated screenshot, chart), 25 words max outside the title | `image-full`, free composition, `standard/graphique`, `loop`, `matrix-2x2`, `big-number` |
 | `case` (their job) | Right after the concept: the idea applied to their documents, screens, numbers | `content-two-cols`, `case-study` when there is a quantified result |
-| `process` (worked example) | Numbered steps with the reasoning of each | `process` (2 to 5 steps); `method-image` (exactly 3 steps plus an image) |
+| `process` (worked example) | Numbered steps with the reasoning of each | `process` (2 to 5 steps); `method-image` (2 to 4 steps plus an image) |
 | `comparison` (contrast) | A success and a failure side by side, same request: "what changes?" | `comparison`; `before-after` |
 | `exercise` | Goal, steps, end time, format, deliverable, success criterion, what to do when done | Recipe in section 8 |
 | `comparison` / `summary` (debrief) | Frequent errors, correction, criterion restated | `comparison` (expected vs observed); `takeaway-list` |
@@ -247,7 +247,11 @@ France, maximalist in the US.
   than 15 to 20 minutes of continuous talk without a question or activity.
 - **Virtual:** a content interaction about every 5 minutes. In a video
   lecture, short quizzes about every 5.5 minutes halved mind-wandering, 41 %
-  to 19 % (Szpunar, one lecture): an `exercise` every five or six slides.
+  to 19 % (Szpunar, one lecture). Place each `exercise` by cumulative time,
+  not by slide count: add up the planned minutes in the notes and insert one
+  when the total since the last interaction reaches about 5 minutes. At the
+  default of 2 minutes per content slide, that is after every two or three
+  content slides.
 - **Replay:** segments under 6 minutes; median engagement caps there (Guo, edX).
 - **Half-day:** three modules, a 15-minute break around 1 h 15 to 1 h 30, last
   20 minutes for retrieval and action plan. **Full day:** four blocks of about

@@ -43,10 +43,16 @@ inform) fixes the structure. The **delivery mode** fixes the density:
 | --- | --- | --- |
 | Presented | Someone speaks over it, live or by video | One idea per slide, few words, the speaker carries the explanation; detail goes into speaker notes |
 | Read | Sent and read alone, on screen or printed | Full sentences, self-explanatory titles, sources on the slide, more slides rather than denser slides |
-| Both | Presented, then forwarded (the common case in business) | Titles that state the conclusion carry the read version; the body stays light; detail moves to notes and appendix |
+| Both | Presented, then forwarded (the common case in business) | Titles that state the conclusion carry the read version; the body stays light; detail moves to the appendix |
 
 When the mode is unknown, assume **both**: most business decks are forwarded
 after the meeting, and the people who decide often were not in the room.
+
+Speaker notes help the speaker, not the reader: `deck pdf` exports one page
+per slide without notes, and many recipients never open the notes of a
+PowerPoint file. Whatever a reader alone must understand goes on the slide
+(annotation, source line) or in the appendix, or into a separate reading
+document when the user wants one.
 
 Detect the use and the mode, in this order: what the user says, the existing
 outline or trame, then inference from the brief (an "investor deck", "le
@@ -151,7 +157,10 @@ learning styles. None of them holds.
 
 ## 7. Culture and register
 
-French and English-speaking audiences do not read alike.
+French and English-speaking audiences do not read alike. These are
+practitioner heuristics drawn from cross-cultural management literature and
+experience, not measured results: apply them as defaults and let the user's
+knowledge of their audience override them.
 
 - **France**: principles before conclusions. Keep the answer in slide 2, but
    bring a method or assumptions slide early. A sober, editorial register reads

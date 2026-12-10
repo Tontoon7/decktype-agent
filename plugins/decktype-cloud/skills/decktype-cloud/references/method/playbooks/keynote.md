@@ -91,8 +91,8 @@ slide in assertion-evidence: a two-line sentence title, a visual proof below.
 | 5 | `summary` | Plan in three or four steps, recalled at each part | free, current step highlighted |
 | 6+ | `section`, `process`, `chart`, `table` | Method, then results, one assertion per slide | `section-divider`, `process`, `standard/graphique`, `standard/tableau` |
 | n-2 | `risks` | Limits and discussion, plainly: omission shows | `content-two-cols` |
-| n-1 | `closing` | **Contributions**, mirroring the steps | `takeaway-list` (2 or 3), `checklist` (4 or 5) |
-| n | `plan` | Perspectives (defence) | `timeline` |
+| n-1 | `plan` | Perspectives (defence), before the closing so that the contributions stay on screen during questions | `timeline` |
+| n | `closing` | **Contributions**, mirroring the steps; the last slide before the appendix | `takeaway-list` (2 or 3), `checklist` (4 or 5) |
 | after | `appendix` | Defence: one slide per reviewer reservation | free |
 
 Show the vision and proof you did something within five minutes. Number every

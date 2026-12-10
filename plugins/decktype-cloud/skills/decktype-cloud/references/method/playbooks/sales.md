@@ -91,7 +91,7 @@ consulting or service firm, deck sent after a demo.
 | 1 | `cover` | Message title on the client's result | `title-image` or `standard/titre` |
 | 2 | `summary` | Recommendation, value expected, investment, decision and date; readable alone | `takeaway-list` |
 | 3 | `context` | Their situation in their words, as validated in discovery | `content-text` |
-| 4 | `table` | Objectives and success measures: indicator, baseline, target, deadline | `standard/tableau` |
+| 4 | `table` | Objectives and success measures: indicator, baseline, target, deadline | Free `table` (four columns); `standard/tableau` has three (`poste`, `valeur`, `detail`), so use it only grouped: indicator, target, then "baseline 71 %, by June" in `detail` |
 | 5 | `key-figure` | Value at stake and cost of inaction, client figures | `big-number`, `before-after` |
 | 6 | `summary` | What we take on, in one sentence (see tip 11) | `statement` or `takeaway-list` |
 | 7 to 9 | `process` / `solution` | One slide per section of the offer, each titled with who acts | `method-image`, `process`, `checklist-image` |
@@ -113,7 +113,7 @@ Prefer it for an installed customer. Results come before anything else.
 | --- | --- | --- | --- |
 | 1 | `cover` | Period, participants | `title-image` |
 | 2 | `summary` | Three messages: result, point of attention, proposal | `takeaway-list` |
-| 3 | `table` | Each agreed objective: target, actual, gap, status | `standard/tableau` or free `table` |
+| 3 | `table` | Each agreed objective: target, actual, gap, status | Free `table` (five columns); `standard/tableau` only grouped: objective, actual, then target, gap and status in `detail` |
 | 4 | `key-figure` | Value obtained in euros, time or risk avoided, their indicators | `big-number`, `stats` |
 | 5 | `chart` | Usage only where it explains the results | `standard/graphique` |
 | 6 | `context` | What is changing on their side, as a logical continuation | `content-text` |
@@ -324,14 +324,16 @@ action plan as a free `table` (step, client owner, our owner, date) when
 12. **Send the proposal only after agreement in principle** with the
     decision-maker on objectives, measures and value. The proposal
     summarizes; it does not explore new needs (Weiss).
-13. **Installed customer at renewal: no provocative message.** Vendor-funded
-    research (Corporate Visions) found that, facing a renewal with a price
-    increase, the provocative prospecting message did worst and raised the
-    intent to switch supplier. Document results
-    first, with recent detail, then reassure. Never introduce a new need.
+13. **Installed customer at renewal: no provocative message.** Corporate
+    Visions reports, from its own vendor-funded studies (known through its
+    communications, not independently checked), that facing a renewal with a
+    price increase the provocative prospecting message did worst and raised
+    the intent to switch supplier. Treat it as a practitioner signal, not a
+    proven effect. Document results first, with recent detail, then reassure.
+    Never introduce a new need.
 14. **At extension, dare a "hard truths" slide**: missed opportunities,
-    including the supplier's own. It is part of the message that won in the
-    same research line.
+    including the supplier's own. Corporate Visions reports it as part of the
+    message that worked best at extension, with the same caveat.
 15. **Tender: answer the grid.** Reuse the exact wording of criteria and
     sub-criteria as section titles, in their order; rebuild the plan for each
     tender (a recycled plan shows the file was not read); justify means

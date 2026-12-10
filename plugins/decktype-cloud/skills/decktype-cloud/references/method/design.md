@@ -77,8 +77,8 @@ Use one grid for the whole deck, so that anything that moves means something.
 | --- | --- |
 | Side margins | x = 120 to 1800 (content width 1680). Statements and covers: 160 or more |
 | Top | Eyebrow at y = 96 (h 36), title from y = 144 |
-| Title block | h 160 to 180: two lines at 60 to 64 |
-| Body zone | y = 360 to 960 |
+| Title block | y = 144 to at most 320: two lines at 60 to 64 |
+| Body zone | y = 360 to 960, never above the title block's end |
 | Footer line (source, page) | y = 992, h 36, at 24 |
 | Two columns | x = 120 and 1000, w 800 each (gutter 80) |
 | Three columns | x = 120, 693, 1267, w 533 each (gutter 40) |
@@ -183,8 +183,9 @@ when the pace is imposed, as in a talk.
 
 1. **The user's images**: product screenshots, team and site photos, logos
    (`deck image add`). A real photo beats any stock photo.
-2. **Stock photos** through the elements bank (`deck elements list --kind photo`,
-   then `add`), with the attribution shown when you propose them
+2. **Stock photos** through the elements bank
+   (`deck elements list --kind photo --query "warehouse night" --lang en`,
+   `--query` is required; then `add`), with the attribution shown when you propose them
    (`elements.md` of the local `decktype` skill). Search concrete nouns ("warehouse night",
    "chantier béton"), not concepts ("innovation").
 3. **Generated images** through the cloud workflow
@@ -264,13 +265,17 @@ the comparison it implies.
   donut. Set `color` per series from theme roles (accent for the message,
   muted for context), copy `colors.text` and `fonts.body` into `label_color`
   and `font_family`, set `value_labels` (`decimals`, `suffix`), and
-  `axis_y` (`min`, `grid`). Fields: the cheatsheet's chart section; never
-  invent one.
-- **Big numbers**: `big-number` holds 5 characters ("1 000", "x3", "45 %"),
-  `stats` 4. "1,8 M€" does not fit: move the unit into the label ("1,8" and
-  "millions d'euros de revenus 2026"), use `case-study` (`result_value`, 10
-  characters), or compose recipe K below. One big-number slide per section:
-  ten of them no longer stand out.
+  `axis_y` (`min`, `grid`). Set `label_size` (every chart label:
+  categories, values, axes, legend; default 18) to 24 or more on a presented
+  deck. Fields: the cheatsheet's chart section; never invent one.
+- **Big numbers**: value fields stay on one line and were measured at a
+  nominal size on a reference style: about 5 characters for `big-number`
+  ("1 000", "x3", "45 %"), 4 for `stats`, 10 for `case-study`
+  `result_value`. A longer value ("1,8 M€") shrinks or sits badly: measure it
+  on the deck's theme (`deck templates show premium/<id> --deck <file>
+  --json`) and check the rendered size, then choose: the unit in the label
+  ("1,8" and "millions d'euros de revenus 2026"), `case-study`, or recipe K
+  below. One big-number slide per section: ten of them no longer stand out.
 
 ## 7. Elements bank, icons, shapes
 
@@ -294,11 +299,18 @@ the comparison it implies.
 
 ## 8. From role to slide
 
-Message titles are often 60 to 110 characters. Most premium titles hold 40 to
-64. When the message does not fit, choose a composition with a longer title
-(`content-text` 114, `checklist-image` 116, `case-study` 106,
-`content-two-cols` 102, `checklist` 95) or compose a free slide; never shorten
-the message into a topic.
+Message titles are often 60 to 110 characters. Most premium titles were
+measured at 40 to 64. These budgets are indicative nominal measurements (one
+reference brand style, nominal sizes; premium fitting may shrink text to make
+it fit), not limits: measure on the actual theme with
+`deck templates show premium/<id> --deck <file> --json`, and check both the
+line count and the final font size on the render. Prefer compositions whose
+title zone holds the message at a comfortable size, on two lines: the long
+nominal budgets (`checklist-image` 116 / 2, `case-study` 106 / 2,
+`content-two-cols` 102 / 2) qualify, while `content-text` reaches 114 only
+over four lines and `checklist` 95 over five, so measure them for a two-line
+title. Otherwise compose a free slide; never shorten the message into a
+topic.
 
 | Role | Premium composition(s) | `standard` fallback | Free recipe |
 | --- | --- | --- | --- |
@@ -332,18 +344,25 @@ the message into a topic.
 ### Free recipes
 
 Free elements: `text`, `shape` (rectangle, ellipse, line...), `image`, `icon`,
-`chart`, `table`, `decor`, `video`. Skeletons are in the cheatsheet. Every
-recipe shares the grid of section 2: eyebrow at (120, 96, 1680, 36) size 26
-accent; message title at (120, 144, 1680, 176) size 60, display, bold; source
-at (120, 992, 1680, 36) size 24 muted. Colors come from theme roles.
+`chart`, `table`, `decor`, `video`. Skeletons are in the cheatsheet. Colors
+come from theme roles.
+
+**Shared title zone.** Eyebrow at (120, 96, 1680, 36) size 26 accent; message
+title at (120, 144, 1680, 176) size 60 to 64, display, bold: two lines, ending
+at y = 320 at most; source at (120, 992, 1680, 36) size 24 muted. The body
+zone starts at y = 360. Recipes S, E, C, T, R, M, D and P **use** the shared
+title and keep their body below 360. Recipes V, K, Q, A, X and Z **replace**
+it with their own message block (the eyebrow may stay); B **omits** it.
+Boxes never overlap: when you adapt a recipe, keep the zones disjoint.
 
 **V. Veiled photo statement (cover, thesis, shift, section, cards on photo).**
 Slide `background_image` with `fit: cover` and an `overlay` of black at alpha
 130 to 160, or a full-bleed `image` (0, 0, 1920, 1080, `bleed: true`) under a
-rectangle (0, 0, 1920, 1080) in black at alpha 140. Eyebrow at (160, 300) in a
-light tint of the accent; sentence at (160, 350, 1300, 360) size 80 to 96,
-white, bold, at most 15 words. For cards on the photo: three rectangles at
-y = 640, w 533, h 280, fill white at alpha 230 or surface, `corner_radius` 16;
+rectangle (0, 0, 1920, 1080) in black at alpha 140. Replaces the shared
+title. Eyebrow at (160, 212, 1300, 36) in a light tint of the accent; sentence
+at (160, 260, 1300, 300) size 80 to 96, white, bold, at most 15 words, ending
+at y = 560. Without cards, the sentence block may sit lower, centered on the
+slide. For cards on the photo: three rectangles at y = 640, w 533, h 280, fill white at alpha 230 or surface, `corner_radius` 16;
 inside, a figure or label at size 44 bold and one line at 28.
 
 **S. Summary with a message title.** Title (the answer). Three support rows
@@ -357,45 +376,50 @@ one evidence block in the body zone: a diagram, image or chart at
 (120, 360, 1100, 600) and two or three labels at (1300, ...) w 500 size 32,
 each linked to its target by a thin line.
 
-**K. Key figure with a long value.** Number at (120, 280, 1680, 300) size 200
-to 260, display bold, accent ("1,8 M€", "20 000 / jour"); label at
-(120, 600, 1680, 70) size 48 bold; comparison point at (120, 690, 1400, 100)
-size 32 ("contre 1,1 M€ en 2025"); source in the footer line. On a veiled
+**K. Key figure with a long value.** Replaces the shared title: the figure
+and its label are the message; the eyebrow stays. Number at
+(120, 200, 1680, 300) size 200 to 260, display bold, accent ("1,8 M€",
+"20 000 / jour"); label at (120, 540, 1680, 70) size 48 bold; comparison
+point at (120, 630, 1400, 100) size 32 ("contre 1,1 M€ en 2025"); source in
+the footer line. If the slide also needs a message title, keep the shared
+title and move the block down: number at (120, 360, 1680, 280) size 200 to
+240, label at y = 660, comparison at y = 750. On a veiled
 photo for the showcase register.
 
 **C. Chart with a message title and an annotation.** Title states what the
-data shows. Free `chart` at (120, 330, 1300, 620): one accent series, others
-`muted`, `legend.visible` false, `axis_y.min` 0, `value_labels` off when
+data shows. Free `chart` at (120, 360, 1300, 600): one accent series, others
+`muted`, `legend.visible` false, `axis_y.min` 0, `label_size` 24 or more
+(default 18 is too small presented), `value_labels` off when
 they clutter (write the one value that matters as a free text). Annotation column at (1480, 360, 320):
 the key value size 72 bold accent, two lines size 28 explaining it, and a
 thin line from the annotation to the data point. Series names as free texts
 at the end of each line. Source and period in the footer line.
 
-**T. Table.** Title, then a free `table` at (120, 330, 1680, up to 600):
+**T. Table.** Title, then a free `table` at (120, 360, 1680, up to 600):
 `font_size` 28 presented (22 to 24 read), `cell_padding` 16, `header_fill`
 surface, thin `muted` border, numbers right-aligned, the row that matters
 with `fill` surface and `emphasis`. Seven rows at most when presented; more
 go to the appendix.
 
 **R. Risk register.** Title ("Trois risques, tous couverts avant mars").
-Table at (120, 330, 1680, 560), columns Risk / Likelihood / Impact /
+Table at (120, 360, 1680, 560), columns Risk / Likelihood / Impact /
 Mitigation and owner, weights 3, 1, 1, 4. Likelihood in words or natural
 frequencies ("1 sur 5"), never color alone; `negative` ink only on the high
 level. Three to six risks.
 
 **M. Options against criteria.** Title gives the recommendation. Table at
-(120, 330, 1680, 560): criteria as rows (four to six), options as columns
+(120, 360, 1680, 540): criteria as rows (four to six), options as columns
 (three or four, status quo included), cells in short words ("Oui",
 "Partiel", "12 mois"), not checkmarks alone. The recommended column has its
 header `fill` in the accent with background-colored ink, other headers
-surface. A bottom line at (120, 920) size 28 states the trade-off.
+surface. A bottom line at (120, 920, 1680, 48) size 28 states the trade-off.
 
-**D. Demo or screenshot.** Screenshot cropped to the zone that matters at
-(120, 300, 1180, 664) over a surface rectangle 16 points larger with a soft
-`shadow`. Two or three numbered markers (ellipse 56, accent, number size 28)
-placed on the target; matching explanations at (1380, ...) w 420 size 32.
+**D. Demo or screenshot.** Uses the shared title. Screenshot cropped to the
+zone that matters at (136, 376, 1024, 576) over a surface rectangle
+(120, 360, 1056, 608) with a soft `shadow`. Two or three numbered markers (ellipse 56, accent, number size 28)
+placed on the target; matching explanations at (1300, ...) w 500 size 32.
 
-**Q. Quote with a face.** Cut-out portrait at (1240, 180, 560, 900) on a
+**Q. Quote with a face.** Replaces the shared title. Cut-out portrait at (1240, 180, 560, 900) on a
 surface field; quote at (120, 300, 1000, 420) size 52; author size 32 bold,
 role size 26 muted below.
 
@@ -403,23 +427,23 @@ role size 26 muted below.
 on the column grid at y = 360; name size 36 bold, one line of credibility for
 this project size 28. No logo wall of past employers.
 
-**A. Ask.** Dark slide. Eyebrow "Décision demandée" / "Our ask". The ask
+**A. Ask.** Dark slide; replaces the shared title. Eyebrow "Décision demandée" / "Our ask". The ask
 sentence at (120, 240, 1500, 260) size 72 bold: what, how much, by when.
 Three facts at y = 620 on the three-column grid: value size 56 bold accent
 ("450 k€", "15 janvier", "18 mois"), label size 28. Next step if yes at
 (120, 900) size 32.
 
-**X. Exercise.** Eyebrow "À vous" / "Your turn", fixed for every exercise of
+**X. Exercise.** Replaces the shared title. Eyebrow "À vous" / "Your turn", fixed for every exercise of
 the deck. Instruction at (120, 200, 1000, 400) size 56: a verb, a task, an
 output. Surface panel at (1240, 300, 560, 520): duration size 120 bold accent
 ("10 min"), format size 32 ("en binôme"), deliverable size 28.
 
-**Z. Closing without image.** Dark slide. Message at (120, 200, 1500, 280)
+**Z. Closing without image.** Dark slide; replaces the shared title. Message at (120, 200, 1500, 280)
 size 72: the decision or the takeaway. Two or three next steps or takeaways
 on the three-column grid at y = 620: number or date size 44 accent, text
 size 32. Contact line at (120, 980) size 26. Never "Merci" alone.
 
-**B. Breath without text.** Full-bleed image only (`image-full` requires a
+**B. Breath without text.** Omits the shared title. Full-bleed image only (`image-full` requires a
 title). Slide `background_image` with no overlay, or an `image` at
 (0, 0, 1920, 1080) with `bleed: true`. Optional caption at (120, 980) size 26
 on a veiled band.

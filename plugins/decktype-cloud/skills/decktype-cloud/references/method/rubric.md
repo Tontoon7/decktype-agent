@@ -16,12 +16,23 @@ Three rules frame it:
   `repeated_template`) that catches a few mechanical defects. It cannot judge
   an argument, a title, a source or a register. A clean lint on a deck of topic
   titles is still a failed deck.
-- **The playbook adds its own checks** (its "Checks before delivery"
-  section). Run them with this list, not instead of it.
+- **The playbook's exceptions come first.** Before the twelve questions, write
+  down what the playbook of this deck deliberately does differently, and
+  apply each question through it. Examples: reporting keeps fixed descriptive
+  headers and repeats the same template on purpose; a read or "both" deck is
+  denser than a presented one; a decision arc may place the ask on slide 4
+  after a costed status quo; training repeats questions on purpose (retrieval)
+  and may end on application rather than on a recap. A finding that only
+  contradicts a documented exception is not a failure. Then run the
+  playbook's own "Checks before delivery" with this list.
 
-To read the titles in order, list them from `deck inspect mon-deck.deck --json`
-(the title slot of bound slides, the top text of free slides) and write them
-one per line in your working notes. Several questions use that list.
+To read the titles in order, take them from the bundle itself:
+`unzip -p mon-deck.deck deck.json`, then for each slide the slot that carries
+its message on a bound slide (often `title` or `titre`, but also `text`,
+`insight`, `quote`, `phrase`: check the template's slots) and the topmost text
+element on a free slide. `deck inspect --json` gives slots of bound slides but
+only counts for free elements, so it is not enough on its own. Write the
+titles one per line in your working notes; several questions use that list.
 
 ## The twelve questions
 

@@ -211,7 +211,7 @@ other slide. It carries what the audience leaves with.
 | Sale | The mutual next step, dated, and who does what; contact line |
 | Investor pitch | The raise, what it buys (milestones), and the contact |
 | Talk, keynote | What the audience takes away: the idea and its two or three proofs, or the contributions |
-| Training | What participants can now do; better, a retrieval exercise rather than a projected recap |
+| Training | The first application, "Lundi : si [situation], alors je [action]" with a date, the follow-up reminders (D+2, D+7, D+30) and the feedback question; free recall, the synthesis and the self-check come before it, never a projected recap ([training.md](playbooks/training.md), section 10) |
 | Report | The decisions or help requested this period |
 
 Rules:
@@ -289,7 +289,9 @@ story in the deck's outline before generating slides. The full workflow is in
 
 1. **Start the draft from the thesis and the messages**, not from templates:
    `deck outline init --objective "<the decision or change expected>"
-   --audience "<who, what they know>" --message "<message title 1>" ...`.
+   --audience "<who, what they know>" --message "<message title 1>" ...
+   --out plan.json` (`--out` is required and never overwrites an existing
+   file).
    The objective is the "to" of the "from... to..." line.
 2. **Edit the plan** so that each row has:
    - `message`: the message title, a full sentence, as it will appear;

@@ -64,14 +64,23 @@ Everything else carries a message title.
 ### Fitting a message title into a composition
 
 Premium compositions have measured title budgets, many of them shorter than a
-French message title. Never shorten the message into a topic to make it fit.
-In this order:
+French message title. The figures below are **indicative nominal
+measurements**, not limits: measured on one reference brand style, at the
+nominal sizes, before premium fitting (which may shrink text to make it fit).
+Another font or size changes them. Measure on the actual theme with
+`deck templates show premium/<id> --deck <file> --json`, then check on the
+render both the line count and the final font size: a title that "fits" by
+shrinking to body size has not fitted. Never shorten the message into a topic
+to make it fit. In this order:
 
-1. **Choose a composition whose title budget fits the message.** Long title
-   budgets (characters / lines): `checklist-image` 116 / 2, `content-text`
-   114 / 4, `case-study` 106 / 2, `content-two-cols` 102 / 2, `checklist`
-   95 / 5. A message can also be the main text of a role that has no title:
-   `statement` text 123, `takeaway-list` insight 118.
+1. **Choose a composition whose title zone holds the message at a
+   comfortable size.** Long nominal title budgets (characters / lines):
+   `checklist-image` 116 / 2, `content-text` 114 / 4, `case-study` 106 / 2,
+   `content-two-cols` 102 / 2, `checklist` 95 / 5. The line count matters as
+   much as the characters: `content-text` reaches 114 only over four lines,
+   which breaks the two-line rule of section 1; a two-line title there holds
+   far fewer characters, so measure it. A message can also be the main text of a
+   role that has no title: `statement` text 123, `takeaway-list` insight 118.
 2. **Tighten the sentence without losing the claim.** Drop adjectives and
    adverbs, replace a clause by a number, use a shorter verb, move the
    period or the scope into the eyebrow ("T3 2026" in the eyebrow, the claim
@@ -84,7 +93,7 @@ Short budgets to watch (characters / lines): `stats` 40 / 1, `card-grid`,
 `three-pillars` 51 / 1, `matrix-2x2` 53 / 1, `before-after` 54 / 1,
 `method-image` 55 / 2, `section-divider` 58 / 2, `title-image` 64 / 4,
 `image-full` 70 / 3. For `standard` templates, read the budget with
-`deck templates show standard/<id> --json`.
+`deck templates show standard/<id> --deck <file> --json`.
 
 A 45-character French message exists ("Le churn a baissé de moitié en un an",
 37 characters), so try step 2 before abandoning a composition you need for
@@ -115,7 +124,7 @@ A deck that fails this test is not fixed by design.
 | --- | --- | --- |
 | Presented | About 30 to 40 words at most; often under 15 | Keywords extracted from the speech, a figure, a label on a diagram |
 | Read | Up to 100 to 150 words when the hierarchy is clear | Full sentences, connectors written out ("donc", "en revanche"), source on the slide |
-| Both | Presented density on the slide | The read version lives in the message titles, the speaker notes and the appendix |
+| Both | Presented density on the slide | The read version lives in the message titles, the annotations and sources on the slides and the appendix; notes travel only in the PowerPoint file (see section 8) |
 
 Why: in French, silent reading runs at about 214 words per minute
 (Brysbaert). Forty words take some eleven seconds during which the audience
@@ -202,11 +211,14 @@ reader must subtract: "18 % sous l'objectif" rather than "Réalisé : 820 k€ /
 Objectif : 1 M€" alone. For a business case, always compare with the status
 quo, priced.
 
-**Fit in compositions.** `big-number` takes 5 characters and `stats` 4 in
-the value field: "1,8 M€" does not fit. Use `case-study` (result value 10
-characters), put the unit in the label ("1,8" with the label "M€ de marge
-supplémentaire" only if it stays readable), compose a free slide, or choose a
-form of the number that fits ("x2", "37 %"). Never drop the unit to fit.
+**Fit in compositions.** Value fields stay on one line and were measured at
+a nominal size: about 5 characters for `big-number` and 4 for `stats` on the
+reference style. A longer value ("1,8 M€") shrinks or sits badly: measure it
+on the deck's theme (`deck templates show premium/<id> --deck <file>
+--json`), check the rendered size, then choose. Options: `case-study` (result
+value about 10 characters), the unit in the label ("1,8" with the label "M€
+de marge supplémentaire" only if it stays readable), a free slide, or a form
+of the number that holds ("x2", "37 %"). Never drop the unit to fit.
 
 ## 5. French typography
 
@@ -297,8 +309,12 @@ How to write them:
   is better for a speaker who improvises: then give 3 to 5 lines of cues.
 - **Start with the point**, then the support, then the bridge to the next
   slide.
-- **Write the notes as the read version.** When the deck is forwarded, slides
-  plus notes form the document a reader follows alone.
+- **Notes do not travel in every format.** `deck pdf` exports one page per
+  slide, without notes; the PowerPoint export (`deck export`) keeps them. For
+  a read or "both" deck delivered as PDF, make the slides stand alone
+  (annotations, sources on the slide, appendix) or supply a separate reading
+  document. Slides plus notes are the read version only when the PowerPoint
+  file is what the reader receives.
 - **Cue the delivery when it matters**: where to pause, when a build appears,
   what to point at.
 - **Never paste the notes onto the slide.** If you are tempted, the slide is
@@ -348,8 +364,8 @@ keep the claim and write `XX` in place of the number.
 
 ## 11. Checks before delivery
 
-- Every body slide has a message title with a verb, two lines at most, one
-  claim.
+- Every body slide has a message title with a verb, two lines at most on the
+  render at a comfortable size (not shrunk by fitting), one claim.
 - The titles alone tell the argument; the `summary` matches the titles.
 - No title was truncated to fit a composition.
 - Every figure has unit, period, source (or `XX`) and a reference point;

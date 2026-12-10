@@ -23,33 +23,33 @@ images or a `.pptx` file instead, and never paste raw tool results to the user.
 
 ## The presentation method
 
-Read [references/method/core.md](references/method/core.md) in full at the
-start of any new deck or restructuring, then:
+The method in `references/method/` is large on purpose; read it in two
+layers so that it costs little context.
 
-1. **Frame** with [references/method/framing.md](references/method/framing.md):
-   use, delivery mode (presented, read, both), audience, the one outcome
-   expected, constraints, available material.
-2. **Read the playbook** for the deck's use, in full, before the outline:
-   [investor pitch](references/method/playbooks/investor-pitch.md),
-   [sales](references/method/playbooks/sales.md),
-   [recommendation and decision](references/method/playbooks/decision.md),
-   [reporting and steering](references/method/playbooks/reporting.md),
-   [training](references/method/playbooks/training.md),
-   [keynote, talk and communication](references/method/playbooks/keynote.md),
-   or [general](references/method/playbooks/general.md) when none fits.
-3. **Write the story** with
-   [references/method/storytelling.md](references/method/storytelling.md) and
-   [references/method/writing.md](references/method/writing.md): message
-   titles that tell the argument when read alone, the answer early, one
-   message per slide, every figure with unit, period and source.
-4. **Design and pace it** with
-   [references/method/design.md](references/method/design.md) and
-   [references/method/dynamics.md](references/method/dynamics.md).
-5. **Review** with [references/method/rubric.md](references/method/rubric.md)
-   before handing over;
-   [references/method/anti-patterns.md](references/method/anti-patterns.md)
-   and [references/method/examples.md](references/method/examples.md) show
-   what to remove and what good looks like.
+**Always read, in full, before the outline:**
+[core.md](references/method/core.md) (priorities, use and delivery mode,
+slide roles), [framing.md](references/method/framing.md) (use, mode,
+audience, the one outcome expected, constraints, material), and the playbook
+for the deck's use:
+[investor pitch](references/method/playbooks/investor-pitch.md),
+[sales](references/method/playbooks/sales.md),
+[recommendation and decision](references/method/playbooks/decision.md),
+[reporting and steering](references/method/playbooks/reporting.md),
+[training](references/method/playbooks/training.md),
+[keynote, talk and communication](references/method/playbooks/keynote.md),
+or [general](references/method/playbooks/general.md) when none fits. Its arc,
+exceptions and checks take precedence over the general guides.
+
+**Then read only the part the task needs:**
+[writing.md](references/method/writing.md) for titles and figures,
+[storytelling.md](references/method/storytelling.md) to build an argument
+beyond the playbook's arc, [design.md](references/method/design.md) for the
+register, "From role to slide", images and charts,
+[dynamics.md](references/method/dynamics.md) for a presented deck,
+[rubric.md](references/method/rubric.md) once before handing over, and
+[anti-patterns.md](references/method/anti-patterns.md) or
+[examples.md](references/method/examples.md) only for a defect you cannot
+name or fix.
 
 Order of priority: the user's explicit request, then their theme or existing
 deck, then the playbook, then the core. If the user asks for something the
@@ -71,17 +71,24 @@ commands, free slides or local references, apply it this way:
 | `deck outline` | Propose the outline in the conversation: one line per slide, role and message title |
 | Contact sheet, `deck check`, `deck lint` | The cover image returned by `create_deck`, then `get_slide_preview` on the slides that need a look; apply the rubric yourself |
 | Speaker notes | Not written by the connector: give the notes in your reply, slide by slide, when the deck is presented |
+| Reveals by consecutive slides with hidden elements (dynamics.md) | No overrides through the connector. A reveal is only possible as consecutive slides of the same template whose list slot grows by one item; positions may shift as the list grows. Use it only when the preview shows no jump, otherwise skip the reveal |
+| Reading titles from `deck.json` (rubric.md) | Read the slot values from `get_deck_structure` |
 | Trame and data binding for a recurring report | Update the same deck each period with `set_slots`, or `duplicate_deck` from last period's deck when the user wants to keep both |
 | Transitions, videos, embedded fonts, brand themes built from a site | Not available through the connector; the user sets them in Decktype |
 
 ## 1. Agree on the story first
 
-Before calling any tool, settle the framing above and propose the outline in a
+For a new deck, before calling any creation tool, settle the framing above and propose the outline in a
 few lines: role and message title per slide, in the order of the playbook's
 arc. Use only the figures and facts the user supplied or that are in the
 conversation; write `XX` for a missing figure and list it at the end. Wait for
 the user's approval, unless they already gave a complete brief or asked you to
 go ahead directly.
+
+To revise or restructure an existing deck, read it first: `list_decks`, then
+`get_deck_structure` (and `get_slide_preview` on the slides in question),
+since the framing and the outline start from what the deck already says.
+Reading tools change nothing.
 
 ## 2. Pick the theme and the templates
 
