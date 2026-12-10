@@ -296,8 +296,9 @@ story in the deck's outline before generating slides. The full workflow is in
 2. **Edit the plan** so that each row has:
    - `message`: the message title, a full sentence, as it will appear;
    - `role`: a role from [core.md](core.md) (`problem`, `chart`, `ask`...);
-   - `evidence`: what proves it, with status `missing` when the user has not
-     supplied it, `provided` with the user's source otherwise. Never
+   - `evidence`: what proves it, with status `provided` and its source when
+     the user supplied it or when you researched it from an identified public
+     source ([core.md](core.md), section 6b), `missing` otherwise. Never
      `verified`, never an invented source;
    - `speaker_notes`: the bridge and the spoken point (they stay in the
      outline; copy them into each slide's `notes` when building);

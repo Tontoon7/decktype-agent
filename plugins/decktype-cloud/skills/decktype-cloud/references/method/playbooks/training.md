@@ -184,7 +184,7 @@ the organization uses the informal form. No English calques in French decks
 bland and tire the room. Default register:
 
 - **A coherent photo set reused by section.** Pick one photo per module (stock
-  via `deck elements list --kind photo`, or the user's own: their workshop,
+  via `deck elements list --kind photo --query "<words>"`, or the user's own: their workshop,
   their tools, their site) and reuse it on that module's `section`, its
   `exercise` and its `takeaway-list` backdrop. Learners orient themselves by
   the image.

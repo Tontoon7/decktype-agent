@@ -178,7 +178,8 @@ titles one per line in your working notes; several questions use that list.
   PowerPoint) or more, sources and axis labels at 24 units or more; contrast
   at least 4.5:1 for small text; text on photos sits on a calm area or a veil;
   no long runs of capitals or italics; chart labels readable on their bars.
-  `deck check` reports contrast on plain backgrounds but not on images: judge
+  `deck check` reports contrast on plain backgrounds and on the slide's
+  `background_image`, but not over a photo placed as an image element: judge
   text on photos yourself on the sheet, then at full size.
 - **Fails when**: a caption disappears into a busy photo, light grey sources
   are unreadable, a label sits in white on a pale bar, a phone reader would

@@ -141,7 +141,7 @@ Submitted from the Claude developer portal as a **Plugin bundle**: repository `T
 
 **Short description:** Create and revise editable presentations in Decktype Cloud from Claude, then finish them in the Decktype editor.
 
-**Limits to state if asked:** only the themes the connector lists; images come from Decktype's stock photo and element bank, the user's own images are added in Decktype; exports happen in Decktype, not through the connector.
+**Limits to state if asked:** only the themes the connector lists; images come from Decktype's stock photo and element bank, the user's own images are added in Decktype; exports happen in Decktype, unless the connector lists its export tool (PDF on any plan, PowerPoint on Pro or Autonomous).
 
 **Example prompts:**
 

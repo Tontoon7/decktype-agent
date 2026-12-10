@@ -137,9 +137,10 @@ from the first row only. It is never a quality target.
 - **Contrast**: 4.5:1 for text under 44, 3:1 above (the `deck check`
   thresholds). A projector raises the blacks: aim higher than the minimum.
   Dark backgrounds need medium or bold weights; light weights vanish.
-- **Text on images** needs a veil or a calm zone. Neither `deck lint` nor
-  `deck check` sees the photo: they compute contrast against shapes only.
-  Judge the render.
+- **Text on images** needs a veil or a calm zone. `deck check` measures
+  contrast against the slide's `background_image`, but not against a photo
+  placed as an image element, and `deck lint` sees shapes only. Judge every
+  text on a photo on the render.
 - **Never lighten or shrink to silence lint.** Darken the ink, enlarge, or cut
   words. Never all caps beyond a few words, no long italics, two font
   families at most.
@@ -295,7 +296,8 @@ the comparison it implies.
 - **Stickers and illustrations** belong to informal registers: training,
   workshops, internal kick-offs, social carousels. Not in a board deck.
 - **Charts and tables from the bank** arrive with demo data: replace every
-  value with the user's, or do not use them.
+  value with real data (the user's, or researched and sourced public data,
+  [core.md](core.md) section 6b), or do not use them.
 
 ## 8. From role to slide
 

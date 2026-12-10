@@ -3,8 +3,10 @@
 Read this file when a first draft shows the matching defect, or to calibrate
 before writing titles in an unfamiliar use. Do not copy these examples into a
 deck: every company, person and figure below is fictional and only shows the
-form. In a real deck, every fact comes from the user, or is `XX`
-([core.md](core.md), section 1).
+form. In a real deck, every fact is supplied by the user, researched from a
+cited public source, computed from those, or labelled as an assumption; the
+user's own business facts come from the user or stay `XX` ([core.md](core.md),
+section 6b).
 
 ## 1. Title pairs
 

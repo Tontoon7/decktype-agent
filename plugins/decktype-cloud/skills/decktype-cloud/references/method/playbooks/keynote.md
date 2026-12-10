@@ -199,7 +199,7 @@ becomes a fourth priority in the audience's head.
   veiled photo beats a pile of big words with thin rules and descriptions,
   which reads as generated.
 - **A coherent photo set reused by section** (same light, same palette), from
-  the user, stock (`deck elements list --kind photo`) or generation. Show the
+  the user, stock (`deck elements list --kind photo --query "<words>"`) or generation. Show the
   real person, place or object, never a metaphor (handshake, bulb, gears).
   Credit Creative Commons images.
 - **Stage figures big**: one number, unit, a few-word label, the comparison
