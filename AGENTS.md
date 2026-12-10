@@ -17,6 +17,7 @@ Public local plugin (MIT) that teaches Claude Code and Codex to build, revise, r
 - `plugins/decktype-cloud/` — Claude directory plugin for chat, Cowork and Claude Code: `.mcp.json` referencing the remote connector (same URL as its directory listing, to pair the two) and a hand-maintained `decktype-cloud` skill written from the connector's tool descriptions in `Tontoon7/decktype-cloud` (`src/mcp/tools.ts`). Its `references/method/` is a generated copy of the presentation method of `skills/decktype/references/method/` in `Tontoon7/decktype` (links to CLI references become plain text): never edit it by hand. No `deck` CLI, no Mac app. Kept out of both marketplaces and apart from `decktype-connector`, whose OpenAI builder refuses extra files.
 - `scripts/build_openai_submission.py`, `tests/test_openai_submission.py` — deterministic ZIP builder and local safety/content contracts, Python 3.9+, standard library only.
 - `docs/openai-submission.md` — English remote connector listing, shared web/mobile review matrix, provenance, and official validation status.
+- `plugins/decktype-antigravity/` — the same remote connector packaged for the Antigravity Marketplace: `plugin.json` (Antigravity schema), `mcp_config.json`, Marketplace `README.md`, app icon. Its own version, initially `0.1.0`. Never add it to either marketplace file; `docs/antigravity-submission.md` holds its listing and validation status.
 - `tests/test_release.py` — release contract; `tests/fixtures/deck-cli-1.3.2.json` — public commands and options of the published `deck` CLI.
 
 ## Commandes
