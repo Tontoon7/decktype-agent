@@ -88,17 +88,24 @@ titles one per line in your working notes; several questions use that list.
   figures in titles and keep precision in the appendix. When the user did not
   supply the unit or source, write `XX` and list it.
 
-### 5. Is every fact sourced from the user, and every gap marked `XX`?
+### 5. Is every fact traceable, and every gap marked `XX`?
 
-- **Check**: compare each figure, name, quote, logo, date and result with the
-  user's material. Search the deck text for `XX` and confirm each appears in
-  your delivery list. Check that every real client name or logo has the user's
-  consent.
-- **Fails when**: a plausible number appears that the user never gave, a
-  testimonial is paraphrased into a quote, a logo wall uses brands nobody
-  approved, or a `XX` is left in the deck but missing from the message.
-- **Fix**: replace the invented value with `XX`, anonymize the client by sector
-  and size, delete the fake quote. `placeholder_left` in lint lists remaining
+- **Check**: classify each figure, name, quote, logo, date and result as
+  supplied, researched, computed or assumed ([core.md](core.md), section 6b).
+  Supplied facts match the user's material; researched ones show source and
+  year on the slide and appear in your delivery list; computed ones show
+  their inputs; assumptions are labelled. Search the deck text for `XX` and
+  confirm each appears in your delivery list. Check that every real client
+  name or logo has the user's consent.
+- **Fails when**: a plausible number appears with no source, a researched
+  figure has no year or comes from an unidentifiable page, a user's own
+  business figure (revenue, traction, prices, results) was estimated or
+  researched, a testimonial is paraphrased into a quote, a logo wall uses
+  brands nobody approved, or a `XX` is left in the deck but missing from the
+  message.
+- **Fix**: source and date the researched value or replace it with `XX`;
+  replace any estimated user figure with `XX`; anonymize the client by sector
+  and size; delete the fake quote. `placeholder_left` in lint lists remaining
   placeholders: every one must be in the delivery message.
 
 ### 6. Does the evidence match the strength of each claim?

@@ -145,11 +145,12 @@ adapted to use and audience.
 
 ### 18. Invented metric
 - **Recognise**: a precise, plausible figure that is in none of the user's
-  material.
+  material and carries no public source.
 - **Why it hurts**: one discovered invention discredits the whole deck and the
   person presenting it.
-- **Fix**: `XX`, listed at delivery. A chart needs real data or does not
-  exist.
+- **Fix**: a public context figure gets researched with its source and year
+  ([core.md](core.md), section 6b); the user's own figure becomes `XX`,
+  listed at delivery. A chart needs real data or does not exist.
 
 ### 19. Naked number
 - **Recognise**: "+42 %" or "3,2 M€" with no base, period, perimeter, source or

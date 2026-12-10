@@ -12,7 +12,7 @@ quality: a well-built deck for the wrong decision is a bad deck.
 | **Audience**: who, how many, what they already know, who decides | Picks the vocabulary, the evidence, the register | Informed non-specialists; the decider is not the person who asked for the deck |
 | **Outcome**: what must they decide, sign, remember or do afterwards? | Becomes the `thesis`, the `ask` and the `closing` | Write the most plausible outcome and state it as an assumption |
 | **Constraints**: duration, slide limit, language, brand, trame, format (16:9, A4, portrait carousel) | Fixes the length and the template set | 16:9, the language of the user's request, the active theme |
-| **Material**: what facts, figures, cases, images the user actually has | Bounds the claims; decides where `XX` goes | Only what is in the conversation or the supplied files |
+| **Material**: what facts, figures, cases, images the user actually has | Bounds the claims; decides what to research and where `XX` goes | The conversation and the supplied files; public context facts may be researched with their source ([core.md](core.md), section 6b); the user's own business facts never |
 
 Two more questions matter for some uses only:
 
@@ -34,8 +34,10 @@ Two more questions matter for some uses only:
   your assumptions in one line at the start of your reply ("Assumed: sales
   proposal, read and presented, French buyer committee, 12 slides"), and
   build.
-- Missing facts are not questions to block on: ask for all of them once,
-  then write `XX` and list each location at delivery.
+- Missing facts are not questions to block on. Research the public ones
+  with their source ([core.md](core.md), section 6b); ask once for all the
+  user's own facts (figures, customers, results); write `XX` for what remains
+  and list each location at delivery.
 
 When the user supplies a full outline or a trame, the framing is theirs:
 apply the method inside it, flag only what costs them (a missing `ask`, a

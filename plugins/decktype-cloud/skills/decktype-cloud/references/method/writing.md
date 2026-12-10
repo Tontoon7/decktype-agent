@@ -185,8 +185,10 @@ Each figure on a slide carries:
 | Reference point | "vs 2,1 M€ en 2025", "objectif : 3 M€", "moyenne du secteur" | Every chart is a comparison (Zelazny) |
 
 Put unit and period once in the chart title or subtitle, not on every label.
-When the user has not supplied the source, write `XX` and list it at delivery
-(see [core.md](core.md)).
+A researched figure carries its source and year on the slide; a computed one
+shows its inputs; an assumption is labelled "Hypothèse". When a figure has no
+source at all, write `XX` and list it at delivery (see [core.md](core.md),
+section 6b).
 
 **Rounding.** Two or three significant digits in titles and on presented
 slides: "2,4 M€", "37 %", "1 200 clients". Keep full precision in the table or

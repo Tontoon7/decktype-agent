@@ -80,8 +80,13 @@ commands, free slides or local references, apply it this way:
 
 For a new deck, before calling any creation tool, settle the framing above and propose the outline in a
 few lines: role and message title per slide, in the order of the playbook's
-arc. Use only the figures and facts the user supplied or that are in the
-conversation; write `XX` for a missing figure and list it at the end. Wait for
+arc. Use the figures and facts the user supplied; public context facts
+(market, sector, regulation, published studies) may be researched when you
+have a search tool, with their source and year on the slide, as
+[core.md](references/method/core.md) section 6b describes. The user's own
+business figures are never researched or estimated. Write `XX` for what
+remains missing and list it at the end, with the researched facts to
+confirm. Wait for
 the user's approval, unless they already gave a complete brief or asked you to
 go ahead directly.
 
